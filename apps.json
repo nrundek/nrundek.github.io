@@ -1,0 +1,11 @@
+[
+  {
+    "slug": "Writepad",
+    "naziv": "Writepad",
+    "verzija": "3.5",
+    "opis": "Editor for writing .docx, .rtf, .txt, ..md and .py files.",
+    "repo": "https://github.com/nrundek/Writepad",
+    "fajlovi": [{"ime": "writepad_setup_3.5.exe", "url": "https://github.com/nrundek/WritePad/releases/download/v3.5/writepad_setup_3.5.exe"}, {"ime": "CHANGELOG.md", "url": "https://github.com/nrundek/WritePad/releases/download/v3.5/CHANGELOG.md"}],
+    "slike": []
+  }
+]
