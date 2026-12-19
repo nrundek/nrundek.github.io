@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programi - nrundek</title>
+  <style>
+    body { font-family: Segoe UI, Arial, sans-serif; background: #121212; color: #f5f5f5; max-width: 980px; margin: 0 auto; padding: 24px; line-height: 1.6; }
+    h1, h2 { color: #ffeb3b; }
+    article { background: #1e1e1e; border: 1px solid #3a3a3a; border-radius: 8px; padding: 20px; margin: 20px 0; }
+    a.btn { display: inline-block; background: #0078d4; color: #ffffff; padding: 12px 20px; text-decoration: none; font-weight: bold; border-radius: 6px; margin-right: 10px; margin-top: 8px; }
+    a.btn:focus, a.btn:hover { background: #1084e0; outline: 3px solid #ffeb3b; }
+    a.secondary { background: #2e7d32; }
+    img { max-width: 100%; height: auto; border: 2px solid #444; border-radius: 6px; margin: 10px 0; display: block; }
+    .meta { color: #cccccc; }
+    .desc { white-space: pre-line; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Programi — nrundek</h1>
+    <p>Lista aplikacija i preuzimanja.</p>
+  </header>
+  <main id="lista" aria-live="polite">
+    <p>Učitavam listu programa...</p>
+  </main>
+  <script>
+    fetch('apps.json?t=' + Date.now())
+      .then(r => r.json())
+      .then(apps => {
+        const main = document.getElementById('lista');
+        main.innerHTML = '';
+        if (!apps.length) { main.innerHTML = '<p>Još nema objavljenih programa.</p>'; return; }
+        for (const a of apps) {
+          const art = document.createElement('article');
+          const h2 = document.createElement('h2');
+          h2.textContent = a.naziv + (a.verzija ? ' (' + a.verzija + ')' : '');
+          art.appendChild(h2);
+          if (a.opis) {
+            const p = document.createElement('p');
+            p.className = 'desc';
+            p.textContent = a.opis;
+            art.appendChild(p);
+          }
+          const links = document.createElement('p');
+          if (Array.isArray(a.fajlovi)) {
+            for (const f of a.fajlovi) {
+              const btn = document.createElement('a');
+              btn.className = 'btn';
+              btn.href = f.url;
+              btn.textContent = 'Preuzmi ' + f.ime;
+              links.appendChild(btn);
+            }
+          }
+          if (a.repo) {
+            const rb = document.createElement('a');
+            rb.className = 'btn secondary';
+            rb.href = a.repo;
+            rb.textContent = 'GitHub repozitorijum';
+            links.appendChild(rb);
+          }
+          art.appendChild(links);
+          if (Array.isArray(a.slike) && a.slike.length) {
+            a.slike.forEach((src, i) => {
+              const fig = document.createElement('figure');
+              const img = document.createElement('img');
+              img.src = src;
+              img.alt = 'Snimak ekrana aplikacije ' + a.naziv + ' (' + (i + 1) + ')';
+              fig.appendChild(img);
+              art.appendChild(fig);
+            });
+          }
+          main.appendChild(art);
+        }
+      })
+      .catch(() => { document.getElementById('lista').innerHTML = '<p>Greška pri učitavanju liste programa.</p>'; });
+  </script>
+</body>
+</html>
