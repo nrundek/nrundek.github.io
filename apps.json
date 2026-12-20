@@ -1,5 +1,14 @@
 [
   {
+    "slug": "AccessibleBlock",
+    "naziv": "AccessibleBlock",
+    "verzija": "1.1",
+    "opis": "Accessible Scratch project editor for Windows, built for blind children and other screen reader users. Build, run and hear .sb3 projects using only the keyboard.",
+    "repo": "https://github.com/nrundek/AccessibleBlock",
+    "fajlovi": [{"ime": "AccessibleBlocks-1.1-setup.exe", "url": "https://github.com/nrundek/AccessibleBlock/releases/download/v1.1/AccessibleBlocks-1.1-setup.exe"}],
+    "slike": []
+  },
+  {
     "slug": "Writepad",
     "naziv": "Writepad",
     "verzija": "3.5",
